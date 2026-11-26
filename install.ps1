@@ -66,8 +66,23 @@ try {
     }
 
     Write-Host '5/7 Windows taskbar settings'
-    Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Search' -Name SearchboxTaskbarMode -Value 1 -Type DWord
+    $srch = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Search'
     $adv = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'
+    $pers = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'
+    # remember the old values once, so uninstall.ps1 can put them back
+    $prevFile = Join-Path $dest 'previous-settings.json'
+    if (-not (Test-Path $prevFile)) {
+        $prev = [ordered]@{}
+        foreach ($p in @(@($srch, 'SearchboxTaskbarMode'), @($srch, 'SearchboxTaskbarModeCache'), @($adv, 'ShowTaskViewButton'), @($adv, 'TaskbarDa'), @($pers, 'SystemUsesLightTheme'))) {
+            $v = (Get-ItemProperty $p[0] -Name $p[1] -ErrorAction SilentlyContinue).($p[1]); $prev["$($p[0])|$($p[1])"] = $v
+        }
+        $prev | ConvertTo-Json | Set-Content $prevFile -Encoding UTF8
+    }
+    # search as an icon (newer builds also read the Cache value)
+    Set-ItemProperty $srch -Name SearchboxTaskbarMode -Value 1 -Type DWord
+    Set-ItemProperty $srch -Name SearchboxTaskbarModeCache -Value 1 -Type DWord
+    # the glass look is made for a dark taskbar (apps keep their own light/dark choice)
+    Set-ItemProperty $pers -Name SystemUsesLightTheme -Value 0 -Type DWord
     Set-ItemProperty $adv -Name ShowTaskViewButton -Value 0 -Type DWord
     try { Set-ItemProperty $adv -Name TaskbarDa -Value 0 -Type DWord } catch { Write-Host '    (Widgets: ugasi ih rucno u Postavke > Personalizacija > Taskbar)' }
     if (Get-AppxPackage *TranslucentTB* -ErrorAction SilentlyContinue) {

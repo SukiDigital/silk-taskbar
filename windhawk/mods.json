@@ -74,9 +74,9 @@
                               "version":  "1.3.11",
                               "settings":  {
                                                "IconSize":  28,
-                                               "IconSizeSmall":  16,
+                                               "IconSizeSmall":  28,
                                                "TaskbarButtonWidth":  46,
-                                               "TaskbarButtonWidthSmall":  32,
+                                               "TaskbarButtonWidthSmall":  46,
                                                "TaskbarHeight":  62
                                            }
                           }

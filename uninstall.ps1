@@ -20,10 +20,20 @@ try {
         Remove-Item "$data\ModsSource\$id.wh.cpp" -ErrorAction SilentlyContinue
     }
 
-    Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Search' -Name SearchboxTaskbarMode -Value 2 -Type DWord
-    $adv = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'
-    Remove-ItemProperty $adv -Name ShowTaskViewButton -ErrorAction SilentlyContinue
-    try { Remove-ItemProperty $adv -Name TaskbarDa -ErrorAction SilentlyContinue } catch { }
+    # put back the taskbar settings saved by install.ps1 (or Windows defaults if there is no saved file)
+    $prevFile = Join-Path $dest 'previous-settings.json'
+    if (Test-Path $prevFile) {
+        $prev = Get-Content $prevFile -Raw | ConvertFrom-Json
+        foreach ($p in $prev.PSObject.Properties) {
+            $path, $name = $p.Name.Split('|')
+            try { if ($null -eq $p.Value) { Remove-ItemProperty $path -Name $name -ErrorAction SilentlyContinue } else { Set-ItemProperty $path -Name $name -Value ([int]$p.Value) -Type DWord } } catch { }
+        }
+    } else {
+        Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Search' -Name SearchboxTaskbarMode -Value 2 -Type DWord
+        $adv = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'
+        Remove-ItemProperty $adv -Name ShowTaskViewButton -ErrorAction SilentlyContinue
+        try { Remove-ItemProperty $adv -Name TaskbarDa -ErrorAction SilentlyContinue } catch { }
+    }
 
     Stop-Process -Name explorer -Force
     Start-Sleep -Seconds 4
