@@ -1,0 +1,5 @@
+silkbar/data/
+*.exe
+*.dll
+*.log
+gmail-account.txt

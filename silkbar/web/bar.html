@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="hr"><head><meta charset="utf-8"><title>SilkBar</title>
+<style>
+@font-face { font-family: 'SWUi'; src: url('fonts/nasalization-rg.otf'); }
+html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; user-select: none; color: #f2f2f5;
+  font-family: 'Segoe UI Variable Text', 'Segoe UI', sans-serif; }
+/* ONE glass frame for all widgets, like the frame around the apps next to it; no box per widget */
+#row { display: inline-flex; align-items: center; gap: 0; height: 100%; box-sizing: border-box; padding: 0 2px; }  /* the frame itself is drawn by SilkBar behind apps + widgets */
+.chip { position: relative; height: calc(100% - 10px); box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 13px 0 6px; flex: 0 0 auto;
+  border-radius: 9px; cursor: pointer; transition: background .15s; }
+.chip:hover { background: rgba(255,255,255,.12); }
+.chip + .chip::before { content: ''; position: absolute; left: 0; top: 24%; bottom: 24%; width: 1px; background: rgba(255,255,255,.13); }
+.chip:hover::before, .chip:hover + .chip::before { opacity: 0; }
+.glass { background: transparent; }
+.chip.icon { padding: 0 6px; }
+.chip.hide { display: none; }
+.tile { width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; overflow: hidden; }
+.tile svg { width: 20px; height: 20px; }
+.t1 { font-size: 13.5px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t2 { font-size: 11.5px; color: rgba(255,255,255,.6); line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.num { font-family: 'SWUi', 'Segoe UI', sans-serif; font-size: 18px; line-height: 1.05; }
+.col { display: flex; flex-direction: column; min-width: 0; }
+/* calendar */
+.cal { flex-direction: column; }
+.cal b { font-size: 8.5px; letter-spacing: .08em; color: #ff5a5f; font-weight: 700; line-height: 1; margin-top: 2px; }
+.cal i { font-style: normal; font-family: 'SWUi', sans-serif; font-size: 15px; line-height: 1.1; }
+/* gmail */
+.mail { background: rgba(255,255,255,.11); box-shadow: inset 0 0 0 1px rgba(255,255,255,.10); }   /* black & white like the rest */
+#mailChip .num { min-width: 12px; }
+/* music */
+#art { background: linear-gradient(150deg, #1ed760, #138a3e); }
+#art img { width: 100%; height: 100%; object-fit: cover; }
+#music .col { width: 145px; }
+.ctl { display: flex; align-items: center; gap: 4px; margin-left: 2px; }
+.ctl span { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: background .15s, transform .15s; }
+.ctl span:hover { background: rgba(255,255,255,.12); }
+.ctl span:active { transform: scale(.88); }
+.ctl svg { width: 15px; height: 15px; fill: url(#pearl); filter: drop-shadow(0 0 3px rgba(255,255,255,.35)); }
+.ctl .pp { background: linear-gradient(180deg, #ffffff, #d4d4da); box-shadow: 0 0 7px rgba(255,255,255,.40); } .ctl .pp svg { fill: #111; filter: none; }   /* pearl play/pause with a black symbol */
+.ctl .pp:hover { background: linear-gradient(180deg, #ffffff, #e6e6ea); }
+#music.paused .ctl .pp { background: linear-gradient(180deg, #ffffff, #d4d4da); }
+#music .pause { display: block; } #music .play { display: none; }
+#music.paused .pause { display: none; } #music.paused .play { display: block; }
+/* disk */
+.bar { height: 3px; border-radius: 3px; background: rgba(255,255,255,.12); margin-top: 4px; overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 3px; background: #ff9f43; }
+.drow { display: flex; justify-content: space-between; gap: 14px; }
+.up { color: #95e0b4; } .dn { color: #f3a0a0; }
+.yt { background: #ff0033; }
+/* Higgsfield + YouTube look like the taskbar apps next to them: 28 px icon in a 46 px button, no divider between them */
+.chip.icon { width: 38px; padding: 0; justify-content: center; border-radius: 6px; }
+.chip:not(.icon) + .chip.icon { width: 52px; padding-left: 14px; box-sizing: border-box; }   /* first icon: more room after the divider */
+.chip.icon:hover { background: transparent; }
+.chip.icon + .chip.icon::before { display: none; }
+
+.chip.icon .tile { width: 28px; height: 28px; border-radius: 7px; transition: transform .15s; }
+.chip.icon:active .tile { transform: scale(.92); }
+.chip.icon .tile.yt { width: 28px; height: 20px; border-radius: 6px; }
+.chip.icon .tile.yt svg { width: 13px; height: 13px; }
+/* Higgsfield + YouTube: same size, same shape, white logos on quiet glass */
+.chip.icon .tile.mono { width: 28px; height: 28px; border-radius: 8px; background: rgba(255,255,255,.11); box-shadow: inset 0 0 0 1px rgba(255,255,255,.10); }
+.chip.icon .tile.mono img, .chip.icon .tile.mono svg { width: 17px; height: 17px; display: block; }
+.chip.icon:hover .tile.mono { background: rgba(255,255,255,.18); }
+/* look 3 "Biser": white into light grey with a soft white glow */
+svg.pearl, .hf.pearl { filter: drop-shadow(0 0 4px rgba(255,255,255,.45)); }
+.hf { width: 17px; height: 17px; background: linear-gradient(180deg, #ffffff, #d4d4da);
+  -webkit-mask: url('higgsfield-mono.png') center/contain no-repeat; mask: url('higgsfield-mono.png') center/contain no-repeat; }
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="pearl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d4d4da"/></linearGradient></defs></svg>
+<div id="row">
+  <div class="chip" id="calChip" data-zone="L" data-panel="calendar" data-prio="1">
+    <div class="tile cal glass"><b id="calW">UTO</b><i id="calD">24</i></div>
+    <div class="col"><div class="t1" id="calT1">Utorak</div><div class="t2" id="calT2">24. studenoga</div></div>
+  </div>
+  <div class="chip" id="mailChip" data-zone="L" data-panel="gmail" data-prio="2">
+    <div class="tile mail"><svg class="pearl" viewBox="0 0 24 24" fill="none" stroke="url(#pearl)" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></div>
+    <div class="col"><div class="num" id="mailN">·</div><div class="t2" id="mailT">Gmail</div></div>
+  </div>
+  <div class="chip" id="music" data-zone="L" data-panel="music" data-prio="3">
+    <div class="tile" id="art"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9 17.5a3 3 0 1 1-2-2.83V5.5l12-2.5v11.5a3 3 0 1 1-2-2.83V6.1l-8 1.67z"/></svg></div>
+    <div class="col"><div class="t1" id="mTitle">Ništa ne svira</div><div class="t2" id="mArtist">Spotify</div></div>
+    <div class="ctl">
+      <span data-act="prev"><svg viewBox="0 0 24 24"><path d="M11.2 6.3v11.4a.6.6 0 0 1-.95.5L2.6 12.5a.6.6 0 0 1 0-1l7.65-5.7a.6.6 0 0 1 .95.5zm10 0v11.4a.6.6 0 0 1-.95.5L12.6 12.5a.6.6 0 0 1 0-1l7.65-5.7a.6.6 0 0 1 .95.5z"/></svg></span>
+      <span data-act="playpause" class="pp"><svg class="pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></svg><svg class="play" viewBox="0 0 24 24"><path d="M7.5 5.2v13.6a1 1 0 0 0 1.5.86l11.2-6.8a1 1 0 0 0 0-1.72L9 4.34a1 1 0 0 0-1.5.86z"/></svg></span>
+      <span data-act="next"><svg viewBox="0 0 24 24"><path d="M12.8 6.3v11.4a.6.6 0 0 0 .95.5l7.65-5.7a.6.6 0 0 0 0-1l-7.65-5.7a.6.6 0 0 0-.95.5zm-10 0v11.4a.6.6 0 0 0 .95.5l7.65-5.7a.6.6 0 0 0 0-1L3.75 5.8a.6.6 0 0 0-.95.5z"/></svg></span>
+    </div>
+  </div>
+  <div class="chip icon" data-zone="L" data-url="https://higgsfield.ai/" data-prio="6" title="Higgsfield">
+    <div class="tile mono"><div class="hf pearl"></div></div>
+  </div>
+  <div class="chip icon" data-zone="L" data-url="https://www.youtube.com/" data-prio="7" title="YouTube">
+    <div class="tile mono"><svg class="pearl" viewBox="0 0 24 24"><path fill="url(#pearl)" fill-rule="evenodd" d="M6.6 6h10.8a3.6 3.6 0 0 1 3.6 3.6v5.3a3.6 3.6 0 0 1-3.6 3.6H6.6A3.6 3.6 0 0 1 3 14.9V9.6A3.6 3.6 0 0 1 6.6 6zM10.2 9.4v5.7l4.9-2.85z"/></svg></div>
+  </div>
+</div>
+<script>
+const $ = (s) => document.querySelector(s);
+const ZONE = new URLSearchParams(location.search).get('zone') || 'L';
+document.querySelectorAll('.chip').forEach(c => { if (c.dataset.zone !== ZONE) c.remove(); });
+const send = (o) => window.chrome && chrome.webview && chrome.webview.postMessage(o);
+const DANI = ['nedjelja', 'ponedjeljak', 'utorak', 'srijeda', 'četvrtak', 'petak', 'subota'];
+const DK = ['NED', 'PON', 'UTO', 'SRI', 'ČET', 'PET', 'SUB'];
+const MJ = ['siječnja', 'veljače', 'ožujka', 'travnja', 'svibnja', 'lipnja', 'srpnja', 'kolovoza', 'rujna', 'listopada', 'studenoga', 'prosinca'];
+const nf = (d) => new Intl.NumberFormat('hr-HR', { minimumFractionDigits: d, maximumFractionDigits: d });
+function isoWeek(d) { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); t.setUTCDate(t.getUTCDate() + 3 - ((t.getUTCDay() + 6) % 7));
+  const y = new Date(Date.UTC(t.getUTCFullYear(), 0, 4)); return 1 + Math.round(((t - y) / 864e5 - 3 + ((y.getUTCDay() + 6) % 7)) / 7); }
+function tickDate() { const d = new Date(); $('#calW').textContent = DK[d.getDay()]; $('#calD').textContent = d.getDate();
+  $('#calT1').textContent = DANI[d.getDay()][0].toUpperCase() + DANI[d.getDay()].slice(1);
+  $('#calT2').textContent = d.getDate() + '. ' + MJ[d.getMonth()] + ' · tj. ' + isoWeek(d); }
+
+// clicks: chip opens its panel, music buttons control playback, icon chips open a website
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', (e) => {
+  const act = e.target.closest('[data-act]');
+  if (act) { send({ cmd: 'media', action: act.dataset.act }); return; }
+  if (c.dataset.url) { send({ cmd: 'url', url: c.dataset.url }); return; }
+  const r = c.getBoundingClientRect(); send({ cmd: 'open', panel: c.dataset.panel, cx: Math.round(r.left + r.width / 2) });
+}));
+document.addEventListener('contextmenu', (e) => { e.preventDefault(); send({ cmd: 'menu' }); });
+
+// keep only the chips that fit next to the app icons; report the width so the window hugs them
+let avail = 4000;
+function fit() {
+  const chips = [...document.querySelectorAll('.chip')];
+  chips.forEach(c => c.classList.remove('hide'));
+  const byPrio = chips.slice().sort((a, b) => b.dataset.prio - a.dataset.prio);
+  for (const c of byPrio) { if ($('#row').scrollWidth <= avail) break; c.classList.add('hide'); }
+  send({ cmd: 'size', w: Math.ceil($('#row').getBoundingClientRect().width) });
+}
+
+function onGmail(g) {
+  if (g.state === 'ok') { $('#mailN').textContent = g.count;
+    const today = (g.items || []).filter(i => new Date(i.time).toDateString() === new Date().toDateString()).length;
+    $('#mailT').textContent = g.count ? 'Nepročitano' + (today ? ' · +' + today + ' danas' : '') : 'Sve pročitano'; }
+  else if (g.state === 'login') { $('#mailN').textContent = 'Gmail'; $('#mailN').style.fontSize = '15px'; $('#mailT').textContent = 'Prijavi se'; }
+  else { $('#mailN').textContent = '!'; $('#mailT').textContent = 'Gmail ne odgovara'; }
+  if (g.state === 'ok') $('#mailN').style.fontSize = '';
+  fit();
+}
+function onMedia(m) {
+  const music = $('#music');
+  if (m.state === 'none') { $('#mTitle').textContent = 'Ništa ne svira'; $('#mArtist').textContent = 'Spotify'; music.classList.add('paused'); $('#art').innerHTML = $('#art').dataset.ph || $('#art').innerHTML; return; }
+  $('#mTitle').textContent = m.title || m.app; $('#mArtist').textContent = m.artist || m.app;
+  music.classList.toggle('paused', m.state !== 'playing');
+  const art = $('#art');
+  if (!art.dataset.ph) art.dataset.ph = art.innerHTML;
+  if (m.art && art.dataset.src !== m.art.slice(-60)) { art.dataset.src = m.art.slice(-60); art.innerHTML = '<img src="' + m.art + '">'; }
+  else if (!m.art && art.dataset.src) { art.dataset.src = ''; art.innerHTML = art.dataset.ph; }
+}
+function onDisk(d) {
+  const c = (d.drives || []).find(x => x.name === 'C:') || (d.drives || [])[0]; if (!c) return;
+  const used = 1 - c.free / c.total, gb = c.free / 1073741824;
+  $('#dName').textContent = 'Disk ' + c.name; $('#dPct').textContent = Math.round(used * 100) + '%';
+  $('#dFree').textContent = nf(0).format(gb) + ' GB slobodno';
+  $('#dBar').style.width = (used * 100).toFixed(1) + '%'; $('#dBar').style.background = used > .85 ? '#ff6b6b' : '#ff9f43';
+}
+if (window.chrome && chrome.webview) chrome.webview.addEventListener('message', (e) => {
+  const m = e.data;
+  if (m.type === 'layout') { if (m.w !== avail) { avail = m.w; fit(); } }
+  else if (m.type === 'gmail') onGmail(m);
+  else if (m.type === 'media') onMedia(m);
+  else if (m.type === 'disk') onDisk(m);
+});
+tickDate(); setInterval(tickDate, 30000);
+
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { fit(); send({ cmd: 'hello' }); });
+</script>
+</body></html>

@@ -1,0 +1,83 @@
+{
+    "windows-11-taskbar-styler":  {
+                                      "version":  "1.11.2",
+                                      "settings":  {
+                                                       "clickThroughTaskbar":  0,
+                                                       "controlStyles[0].styles[0]":  "Background:=\u003cSolidColorBrush Color=\"Transparent\"/\u003e",
+                                                       "controlStyles[0].target":  "StackPanel#SystemTrayFrameGrid, Grid#SystemTrayFrameGrid",
+                                                       "controlStyles[1].styles[0]":  "BorderThickness=0",
+                                                       "controlStyles[1].target":  "Taskbar.TaskbarFrame \u003e Grid#RootGrid \u003e Taskbar.TaskbarBackground \u003e Grid",
+                                                       "controlStyles[2].styles[0]":  "Margin=0,0,683,0",
+                                                       "controlStyles[2].styles[1]":  "HorizontalAlignment=Center",
+                                                       "controlStyles[2].target":  "Taskbar.TaskbarFrame",
+                                                       "controlStyles[3].styles[0]":  "Visibility=Collapsed",
+                                                       "controlStyles[3].target":  "Taskbar.TaskbarFrame \u003e Grid#RootGrid \u003e Taskbar.TaskbarBackground",
+                                                       "controlStyles[4].styles[0]":  "Background@InactiveNormal:=\u003cImageBrush Stretch=\"Uniform\" ImageSource=\"file:///{INSTALL_DIR}/assets/start-pearl.png\" /\u003e",
+                                                       "controlStyles[4].styles[1]":  "Background@InactivePointerOver:=\u003cImageBrush Stretch=\"Uniform\" ImageSource=\"file:///{INSTALL_DIR}/assets/start-pearl.png\" /\u003e",
+                                                       "controlStyles[4].styles[2]":  "Background@InactivePressed:=\u003cImageBrush Stretch=\"Uniform\" ImageSource=\"file:///{INSTALL_DIR}/assets/start-pearl.png\" /\u003e",
+                                                       "controlStyles[4].styles[3]":  "Background@ActiveNormal:=\u003cImageBrush Stretch=\"Uniform\" ImageSource=\"file:///{INSTALL_DIR}/assets/start-pearl.png\" /\u003e",
+                                                       "controlStyles[4].styles[4]":  "Background@ActivePointerOver:=\u003cImageBrush Stretch=\"Uniform\" ImageSource=\"file:///{INSTALL_DIR}/assets/start-pearl.png\" /\u003e",
+                                                       "controlStyles[4].styles[5]":  "Background@ActivePressed:=\u003cImageBrush Stretch=\"Uniform\" ImageSource=\"file:///{INSTALL_DIR}/assets/start-pearl.png\" /\u003e",
+                                                       "controlStyles[4].target":  "Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] \u003e Taskbar.TaskListButtonPanel@CommonStates \u003e Grid \u003e Border#BackgroundElement, Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] \u003e Taskbar.TaskListButtonPanel@CommonStates \u003e Border#BackgroundElement",
+                                                       "controlStyles[5].styles[0]":  "Visibility=Collapsed",
+                                                       "controlStyles[5].target":  "Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] \u003e Taskbar.TaskListButtonPanel \u003e Grid \u003e Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer#Icon, Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] \u003e Taskbar.TaskListButtonPanel \u003e Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer#Icon",
+                                                       "controlStyles[6].styles[0]":  "Background@InactiveNormal:=\u003cImageBrush Stretch=\"Uniform\" ImageSource=\"file:///{INSTALL_DIR}/assets/search-pearl.png\" /\u003e",
+                                                       "controlStyles[6].styles[1]":  "Background@InactivePointerOver:=\u003cImageBrush Stretch=\"Uniform\" ImageSource=\"file:///{INSTALL_DIR}/assets/search-pearl.png\" /\u003e",
+                                                       "controlStyles[6].styles[2]":  "Background@InactivePressed:=\u003cImageBrush Stretch=\"Uniform\" ImageSource=\"file:///{INSTALL_DIR}/assets/search-pearl.png\" /\u003e",
+                                                       "controlStyles[6].styles[3]":  "Background@ActiveNormal:=\u003cImageBrush Stretch=\"Uniform\" ImageSource=\"file:///{INSTALL_DIR}/assets/search-pearl.png\" /\u003e",
+                                                       "controlStyles[6].styles[4]":  "Background@ActivePointerOver:=\u003cImageBrush Stretch=\"Uniform\" ImageSource=\"file:///{INSTALL_DIR}/assets/search-pearl.png\" /\u003e",
+                                                       "controlStyles[6].styles[5]":  "Background@ActivePressed:=\u003cImageBrush Stretch=\"Uniform\" ImageSource=\"file:///{INSTALL_DIR}/assets/search-pearl.png\" /\u003e",
+                                                       "controlStyles[6].target":  "SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel@CommonStates \u003e Grid \u003e Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel@CommonStates \u003e Border#BackgroundElement",
+                                                       "controlStyles[7].styles[0]":  "Visibility=Collapsed",
+                                                       "controlStyles[7].target":  "SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel \u003e Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel \u003e * \u003e Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer",
+                                                       "styleConstants[0]":  "DockBackground=\u003cSolidColorBrush Color=\"Transparent\"/\u003e",
+                                                       "theme":  "DockLike",
+                                                       "themeResourceVariables[0]":  "",
+                                                       "xamlDiagnosticsHandling":  "alert"
+                                                   }
+                                  },
+    "taskbar-dock-animation":  {
+                                   "version":  "1.9.2",
+                                   "settings":  {
+                                                    "AnimationType":  0,
+                                                    "BounceDelay":  500,
+                                                    "DisableBounce":  1,
+                                                    "DisableVerticalBounce":  1,
+                                                    "EffectRadius":  180,
+                                                    "ExcludeSystemButtonsMode":  0,
+                                                    "FocusDuration":  150,
+                                                    "LerpSpeed":  60,
+                                                    "MaxScale":  120,
+                                                    "MirrorForTopTaskbar":  0,
+                                                    "SpacingFactor":  30,
+                                                    "TaskbarLabelsMode":  0
+                                                }
+                               },
+    "taskbar-tray-system-icon-tweaks":  {
+                                            "version":  "1.3.2",
+                                            "settings":  {
+                                                             "grayscaleBatteryIcon":  0,
+                                                             "hideBatteryIcon":  0,
+                                                             "hideBellIcon":  "whenInactiveAndNoDnd",
+                                                             "hideGeolocationIcon":  0,
+                                                             "hideLanguageBar":  1,
+                                                             "hideLanguageSupplementaryIcons":  0,
+                                                             "hideMicrophoneIcon":  1,
+                                                             "hideNetworkIcon":  0,
+                                                             "hideRecallIcon":  0,
+                                                             "hideStudioEffectsIcon":  0,
+                                                             "hideVolumeIcon":  0,
+                                                             "showDesktopButtonWidth":  12
+                                                         }
+                                        },
+    "taskbar-icon-size":  {
+                              "version":  "1.3.11",
+                              "settings":  {
+                                               "IconSize":  28,
+                                               "IconSizeSmall":  16,
+                                               "TaskbarButtonWidth":  46,
+                                               "TaskbarButtonWidthSmall":  32,
+                                               "TaskbarHeight":  62
+                                           }
+                          }
+}
